@@ -14,14 +14,8 @@
     ],
     "cleanup": [
         "/include",
-        "/lib/girepository-1.0",
-        "/lib/pkgconfig",
         "/share/bash-completion",
-        "/share/doc",
-        "/share/gir-1.0",
-        "/share/man",
-        "*.la",
-        "*.a"
+        "/share/man"
     ],
     "modules": [
         "python-deps.json",
