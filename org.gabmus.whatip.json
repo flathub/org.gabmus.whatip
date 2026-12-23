@@ -9,18 +9,13 @@
         "--share=ipc",
         "--share=network",
         "--socket=wayland",
-        "--socket=fallback-x11"
+        "--socket=fallback-x11",
+        "--system-talk-name=org.freedesktop.Avahi"
     ],
     "cleanup": [
         "/include",
-        "/lib/girepository-1.0",
-        "/lib/pkgconfig",
         "/share/bash-completion",
-        "/share/doc",
-        "/share/gir-1.0",
-        "/share/man",
-        "*.la",
-        "*.a"
+        "/share/man"
     ],
     "modules": [
         "python-deps.json",
@@ -67,54 +62,6 @@
                     "type": "archive",
                     "url": "https://github.com/iputils/iputils/archive/refs/tags/20211215.tar.gz",
                     "sha256": "b6f67fc705490673ff4471d006221b4a2f1b1180b929d9fefd771352621ccedf"
-                }
-            ]
-        },
-        {
-            "name": "libdaemon",
-            "buildsystem": "autotools",
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "http://0pointer.de/lennart/projects/libdaemon/libdaemon-0.14.tar.gz",
-                    "sha256": "fd23eb5f6f986dcc7e708307355ba3289abe03cc381fc47a80bca4a50aa6b834"
-                },
-                {
-                    "type": "shell",
-                    "commands": [
-                        "cp -p /usr/share/automake-*/config.{sub,guess} ."
-                    ]
-                }
-            ]
-        },
-        {
-            "name": "libevent",
-            "buildsystem": "autotools",
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://github.com/libevent/libevent/archive/refs/tags/release-2.1.12-stable.tar.gz",
-                    "sha256": "7180a979aaa7000e1264da484f712d403fcf7679b1e9212c4e3d09f5c93efc24"
-                }
-            ]
-        },
-        {
-            "name": "avahi",
-            "buildsystem": "autotools",
-            "config-opts": [
-                "--with-distro=none",
-                "--disable-gtk3",
-                "--disable-mono",
-                "--disable-qt5",
-                "--disable-manpages",
-                "--disable-python",
-                "--with-systemdsystemunitdir=no"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://github.com/avahi/avahi/archive/refs/tags/v0.8.tar.gz",
-                    "sha256": "c15e750ef7c6df595fb5f2ce10cac0fee2353649600e6919ad08ae8871e4945f"
                 }
             ]
         },
